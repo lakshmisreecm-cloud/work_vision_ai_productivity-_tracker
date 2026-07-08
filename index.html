@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Attendance System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Employee authentication</h1>
+
+    <p class="status">
+
+        System Status :
+
+        <span id="status">processing</span>
+
+    </p>
+
+    <!-- Camera Window -->
+
+    <div class="camera-box">
+
+        <img
+            id="video"
+            src="{{ url_for('video_feed') }}"
+            width="400"
+            height="300"
+        >
+
+    </div>
+    <div class="activity-box">
+
+    <h2>Recent Activity</h2>
+
+    <div id="activity-list">
+
+        <p>No Activity Yet</p>
+
+    </div>
+
+</div>
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <form action="/start" method="get">
+
+            <button
+                class="start-btn"
+                type="submit">
+
+                ▶ START
+
+            </button>
+
+        </form>
+
+        <form action="/stop" method="get">
+
+            <button
+                class="stop-btn"
+                type="submit">
+
+                ■ STOP
+
+            </button>
+
+        </form>
+
+    </div>
+    <!-- =========================
+     ADMIN BUTTON
+========================= -->
+
+<div class="admin-button">
+
+    <form action="/admin" method="get">
+
+        <button
+            class="admin-btn"
+            type="submit">
+
+            👤 ADMIN
+
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+
+<script>
+
+const status = document.getElementById("status");
+
+document.querySelector(".start-btn").onclick = function(){
+
+    status.innerHTML = "Running";
+
+    status.style.color = "green";
+
+}
+
+document.querySelector(".stop-btn").onclick = function(){
+
+    status.innerHTML = "Stopped";
+
+    status.style.color = "red";
+
+}
+//--------------------------------------------------
+// LIVE ACTIVITY
+//--------------------------------------------------
+
+async function loadActivity() {
+
+    const response = await fetch("/activity");
+
+    const data = await response.json();
+
+    let html = "";
+
+    if (data.length === 0) {
+
+        html = "<p>No Activity Yet</p>";
+
+    }
+    else {
+
+        data.forEach(item => {
+
+            let icon = item.status === "IN" ? "🟢" : "🔴";
+
+            html += `
+                <div class="activity-item">
+                    <strong>${icon} ${item.name}</strong>
+                    Logged ${item.status}
+                    <br>
+                    <small>${item.time}</small>
+                    <hr>
+                </div>
+            `;
+
+        });
+
+    }
+
+    document.getElementById("activity-list").innerHTML = html;
+
+}
+loadActivity();
+setInterval(loadActivity, 1000);
+
+</script>
+
+</body>
+
+</html>

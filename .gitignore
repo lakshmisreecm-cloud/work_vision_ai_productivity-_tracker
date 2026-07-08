@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+
+attendance.xlsx
+
+.env
+
+.vscode/
+
+.idea/
+
+*.log
+
+venv/

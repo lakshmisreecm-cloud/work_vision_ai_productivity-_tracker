@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <h1>Attendance Report</h1>
+
+    <div class="employee-card">
+
+        <h2>👤 {{ employee }}</h2>
+
+        <h3>📅 {{ date }}</h3>
+
+        {% if sessions %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Session</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Duration</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for session in sessions %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ session.time_in }}</td>
+
+                    <td>{{ session.time_out }}</td>
+
+                    <td>{{ session.duration }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <div class="total-hours">
+
+            🟢 <strong>Total Productive Hours :</strong>
+
+            {{ total }}
+
+        </div>
+
+        {% else %}
+
+        <div class="no-record">
+
+            ❌ No attendance record found for this employee on the selected date.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="button-group">
+
+        <a href="{{ url_for('admin_panel') }}">
+
+            <button class="search-btn">
+
+                🔍 New Search
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('home') }}">
+
+            <button class="back-btn">
+
+                ← Home
+
+            </button>
+
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+
+            <button class="logout-btn">
+
+                Logout
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
